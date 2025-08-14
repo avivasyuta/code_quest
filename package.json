@@ -1,0 +1,31 @@
+{
+	"name": "code_quest",
+	"private": true,
+	"scripts": {
+		"test": "vitest",
+		"typecheck": "npx tsc --noEmit --project ./tsconfig.json"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/avivasyuta/code_quest.git"
+	},
+	"author": {
+		"name": "Aleksei Ivasiuta",
+		"email": "avivasyuta@gmail.com",
+		"url": "https://www.linkedin.com/in/avivasyuta/"
+	},
+	"engines": {
+		"node": ">=14"
+	},
+	"bugs": {
+		"url": "https://github.com/avivasyuta/code_quest/issues"
+	},
+	"homepage": "https://www.youtube.com/@the_code_quest",
+	"dependencies": {
+		"ts-node": "^10.9.1",
+		"typescript": "^5.1.6"
+	},
+	"devDependencies": {
+		"vitest": "^3.2.4"
+	}
+}
