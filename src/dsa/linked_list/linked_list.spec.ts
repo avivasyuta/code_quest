@@ -382,22 +382,89 @@ describe('Linked List', () => {
         });
     })
 
-    test('find', () => {
-        const list = new LinkedList()
+	test('get by index', () => {
+		const list = new LinkedList()
 
-        list.prepend(1)
-        list.prepend(2)
-        list.prepend(3)
+		list.prepend(1)
+		list.prepend(2)
+		list.prepend(3)
 
-        const value = list.find(2)
+		const valueAt1 = list.get(1)
 
-        expect(value).toEqual({
-            value: 2,
-            next: {
-                value: 1,
-                next: null,
-            },
-        })
-    });
+		expect(valueAt1).toEqual(2)
+	});
+
+		describe('set', () => {
+			test('set value at valid index', () => {
+				const list = new LinkedList<number>()
+				list.append(1)
+				list.append(2)
+				list.append(3)
+
+				list.set(1, 20)
+
+				expect(list.get(0)).toEqual(1)
+				expect(list.get(1)).toEqual(20)
+				expect(list.get(2)).toEqual(3)
+				expect(list.toString()).toEqual('1 -> 20 -> 3')
+			})
+
+			test('set value at head (index 0)', () => {
+				const list = new LinkedList<number>()
+				list.append(10)
+				list.append(20)
+
+				list.set(0, 100)
+
+				expect(list.get(0)).toEqual(100)
+				expect(list.get(1)).toEqual(20)
+				expect(list.toString()).toEqual('100 -> 20')
+			})
+
+			test('set value at tail (last index)', () => {
+				const list = new LinkedList<number>()
+				list.append(5)
+				list.append(6)
+				list.append(7)
+
+				list.set(2, 70)
+
+				expect(list.get(2)).toEqual(70)
+				expect(list.toString()).toEqual('5 -> 6 -> 70')
+			})
+
+			test('set with invalid negative index', () => {
+				const list = new LinkedList<number>()
+				list.append(1)
+				list.append(2)
+
+				list.set(-1, 99)
+
+				expect(list.toString()).toEqual('1 -> 2')
+				expect(list.get(0)).toEqual(1)
+				expect(list.get(1)).toEqual(2)
+			})
+
+			test('set with index >= size', () => {
+				const list = new LinkedList<number>()
+				list.append(1)
+				list.append(2)
+
+				list.set(2, 99)
+
+				expect(list.toString()).toEqual('1 -> 2')
+				expect(list.get(0)).toEqual(1)
+				expect(list.get(1)).toEqual(2)
+			})
+
+			test('set on empty list', () => {
+				const list = new LinkedList<number>()
+
+				list.set(0, 1)
+
+				expect(list.toString()).toEqual('list is empty')
+				expect(list.getSize()).toEqual(0)
+			})
+		})
 });
 

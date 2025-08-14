@@ -77,17 +77,17 @@ export class LinkedList<T> {
         this.size++;
     }
 
-    find(value: T): Node<T> | null {
-        let current = this.head;
+	get(index: number): T | null {
+		const node = this.getNode(index);
+		return node ? node.value : null;
+	}
 
-        while (current) {
-            if (current.value === value) {
-                return current;
-            }
-            current = current.next;
+    set(index: number, value: T): void {
+        const node = this.getNode(index);
+        if (!node) {
+            return;
         }
-
-        return null;
+        node.value = value;
     }
 
     deleteAt(index: number): void {

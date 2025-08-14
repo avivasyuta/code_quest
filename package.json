@@ -2,7 +2,9 @@
 	"name": "code_quest",
 	"private": true,
 	"scripts": {
-		"test": "vitest",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:ui": "vitest --ui",
 		"typecheck": "npx tsc --noEmit --project ./tsconfig.json"
 	},
 	"repository": {
@@ -26,6 +28,7 @@
 		"typescript": "^5.1.6"
 	},
 	"devDependencies": {
+		"@vitest/ui": "^3.2.4",
 		"vitest": "^3.2.4"
 	}
 }
